@@ -1,0 +1,88 @@
+{
+  "attribution": "City of Helsinki, City Survey Services",
+  "license": "CC BY 4.0",
+  "retrieved": "2026-12-05",
+  "crs": "EPSG:3067",
+  "bounds": [
+    383300,
+    6669825,
+    389300,
+    6674325
+  ],
+  "center": [
+    386300,
+    6672075
+  ],
+  "units": "Footprints: [floors, decimeters relative to center as easting, northing pairs]. Floors 0 means unknown.",
+  "inputFeatures": 5470,
+  "footprintCount": 5353,
+  "footprintsWithFloors": 4052,
+  "terrain": {
+    "file": "terrain-10m.bin",
+    "cell": 10,
+    "columns": 600,
+    "rows": 450,
+    "heightSystem": "N2000",
+    "encoding": "int16 little-endian decimeters, row 0 at the northern edge, -32768 for no data",
+    "min": -4.8,
+    "max": 45.2,
+    "noData": 0
+  },
+  "changes": "Complete exterior rings only, rounded to decimeters. Heights from register floor counts. Elevation from the city 1 m model, reprojected by the service and resampled bilinearly to 10 m cell centres.",
+  "sources": [
+    {
+      "layer": "Opaskartta_Helsinki",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wms?service=WMS&version=1.1.1&request=GetMap&layers=avoindata%3AOpaskartta_Helsinki&styles=&srs=EPSG%3A3067&bbox=383300%2C6669825%2C389300%2C6674325&width=2400&height=1800&format=image%2Fpng",
+      "sha256": "ae29c15a8c285ac2754d5d3e04d1a2a5a33303dce00a56959fb3f49f3ed33282"
+    },
+    {
+      "layer": "Korkeusmalli_2021_1m",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=avoindata__Korkeusmalli_2021_1m&subsettingCrs=http://www.opengis.net/def/crs/EPSG/0/3067&outputCrs=http://www.opengis.net/def/crs/EPSG/0/3067&subset=E(383300,389300)&subset=N(6669825,6674325)&scalesize=i(600),j(450)&format=image/tiff",
+      "sha256": "2b0467723dfece5ec07c8afbf432a7c54631eae4463369d0f35c7797c803a044"
+    },
+    {
+      "layer": "Rakennukset_alue_rekisteritiedot",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_alue_rekisteritiedot&propertyName=i_kerrlkm%2Cgeom&srsName=EPSG%3A3067&bbox=383300%2C6669825%2C386300%2C6672075%2CEPSG%3A3067&outputFormat=application%2Fjson&maxFeatures=5000",
+      "sha256": "67975cf7cd121a3dc947a1d494da365b3ac3510e85fd809e15efabdd96417abc"
+    },
+    {
+      "layer": "Rakennukset_alue_rekisteritiedot",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_alue_rekisteritiedot&propertyName=i_kerrlkm%2Cgeom&srsName=EPSG%3A3067&bbox=386300%2C6669825%2C389300%2C6672075%2CEPSG%3A3067&outputFormat=application%2Fjson&maxFeatures=5000",
+      "sha256": "486ff5bd951eb0f9bd1b886e35c68c32b4f65dfe469a30309a10b0742daa8f03"
+    },
+    {
+      "layer": "Rakennukset_alue_rekisteritiedot",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_alue_rekisteritiedot&propertyName=i_kerrlkm%2Cgeom&srsName=EPSG%3A3067&bbox=383300%2C6672075%2C386300%2C6674325%2CEPSG%3A3067&outputFormat=application%2Fjson&maxFeatures=5000",
+      "sha256": "005dd76bc50385a8acc13429d0b55fd0af7a1737a99551f62df1262e7d39a84a"
+    },
+    {
+      "layer": "Rakennukset_alue_rekisteritiedot",
+      "url": "https://kartta.hel.fi/ws/geoserver/avoindata/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=avoindata%3ARakennukset_alue_rekisteritiedot&propertyName=i_kerrlkm%2Cgeom&srsName=EPSG%3A3067&bbox=386300%2C6672075%2C389300%2C6674325%2CEPSG%3A3067&outputFormat=application%2Fjson&maxFeatures=5000",
+      "sha256": "020275ba2261c23375356e8c550f4fd2089be8fc97cd7a2f680fefc35f80804b"
+    }
+  ],
+  "infrastructure": {
+    "file": "infrastructure.json",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "retrieved": "2026-12-06",
+    "osmBase": "2026-12-06T15:23:07Z",
+    "units": "lines: [kind, layer, width decimeters, x0, y0, ...]; decks: [layer, x0, y0, ...]; coordinates in decimeters relative to center as easting, northing. Kinds: 1 road bridge, 2 foot or cycle bridge, 3 rail or tram bridge, 4 rail, light rail or metro at grade, 5 tram at grade. Layer 0 is at grade.",
+    "changes": "Projected to EPSG:3067 and clipped to the bounds. Tunnels, covered and negative-layer ways omitted. Bridge outlines kept only when wholly inside. Widths from tags, otherwise defaults by road class.",
+    "counts": {
+      "road": 53,
+      "foot": 196,
+      "rail": 48,
+      "railLine": 302,
+      "tramLine": 1177,
+      "decks": 64,
+      "clippedOrOutside": 828
+    },
+    "source": {
+      "url": "https://overpass-api.de/api/interpreter",
+      "query": "[out:json][timeout:120];\n(\n  way[\"bridge\"][\"bridge\"!=\"no\"][\"highway\"](60.140,24.870,60.200,25.020);\n  way[\"bridge\"][\"bridge\"!=\"no\"][\"railway\"](60.140,24.870,60.200,25.020);\n  way[\"man_made\"=\"bridge\"](60.140,24.870,60.200,25.020);\n  way[\"railway\"~\"^(rail|light_rail|subway|tram)$\"](60.140,24.870,60.200,25.020);\n);\nout tags geom;",
+      "sha256": "bab9fd36e704f221ace3c7dc5eda72b7a9f44da180ed71fef5febd2c129d7d1d"
+    }
+  }
+}

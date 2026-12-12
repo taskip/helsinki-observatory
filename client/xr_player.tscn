@@ -1,0 +1,84 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://client/xr_player.gd" id="0"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/player/player_body.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="3"]
+[ext_resource type="Script" path="res://client/controller_marker.gd" id="4"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/functions/function_pointer.tscn" id="5"]
+[ext_resource type="Script" path="res://client/tracked_pointer.gd" id="6"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_fullglove_low.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_fullglove_low.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://addons/godot-xr-tools/hands/textures/glove_normal.png" id="9"]
+[ext_resource type="Texture2D" path="res://addons/godot-xr-tools/hands/textures/glove_occlusionRoughnessMetallic.png" id="10"]
+[ext_resource type="Script" path="res://addons/godot-xr-tools/overrides/ground_physics_settings.gd" id="11"]
+
+[sub_resource type="Resource" id="ground_physics"]
+script = ExtResource("11")
+flags = 1
+move_drag = 60.0
+
+[sub_resource type="ORMMaterial3D" id="left_glove_mat"]
+albedo_color = Color(0.15, 0.8, 0.75, 1)
+orm_texture = ExtResource("10")
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = ExtResource("9")
+
+[sub_resource type="ORMMaterial3D" id="right_glove_mat"]
+albedo_color = Color(1, 0.65, 0.2, 1)
+orm_texture = ExtResource("10")
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = ExtResource("9")
+
+[node name="XRPlayer" type="XROrigin3D"]
+script = ExtResource("0")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+position = Vector3(0, 1.7, 0)
+current = true
+near = 0.05
+far = 600.0
+
+[node name="LeftController" type="XRController3D" parent="."]
+tracker = &"left_hand"
+pose = &"grip"
+script = ExtResource("4")
+
+[node name="Marker" parent="LeftController" instance=ExtResource("7")]
+hand_material_override = SubResource("left_glove_mat")
+
+[node name="MovementDirect" parent="LeftController" instance=ExtResource("2")]
+max_speed = 1.5
+strafe = true
+
+[node name="Pointer" parent="LeftController" instance=ExtResource("5")]
+script = ExtResource("6")
+collision_mask = 5242881
+laser_length = 1
+show_target = true
+target_radius = 0.012
+
+[node name="RightController" type="XRController3D" parent="."]
+tracker = &"right_hand"
+pose = &"grip"
+script = ExtResource("4")
+
+[node name="Marker" parent="RightController" instance=ExtResource("8")]
+hand_material_override = SubResource("right_glove_mat")
+
+[node name="MovementTurn" parent="RightController" instance=ExtResource("3")]
+turn_mode = 1
+step_turn_angle = 30.0
+step_turn_delay = 0.0
+
+[node name="Pointer" parent="RightController" instance=ExtResource("5")]
+script = ExtResource("6")
+collision_mask = 5242881
+laser_length = 1
+show_target = true
+target_radius = 0.012
+
+[node name="PlayerBody" parent="." instance=ExtResource("1")]
+physics = SubResource("ground_physics")
